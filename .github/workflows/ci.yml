@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'prepare/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Install, security, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+          run_install: false
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Dependency security audit
+        run: pnpm audit --audit-level=high
+
+      - name: TypeScript check
+        run: pnpm check
+
+      - name: Test suite
+        run: pnpm test
+
+      - name: Offline release checks
+        run: pnpm validate:offline
+
+      - name: Production build
+        run: pnpm build

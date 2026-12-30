@@ -1,0 +1,17 @@
+{
+  "routes": [
+    { "path": "/", "title": "Future Technologies Brasil" },
+    { "path": "/login", "title": "Acesso ao painel interno" },
+    { "path": "/seguranca", "title": "Etapa adicional de segurança" },
+    { "path": "/dashboard", "title": "Visão geral do Portal" },
+    { "path": "/active-clients", "title": "Produtos com clientes ativos" },
+    { "path": "/active-clients/:productId", "title": "Clientes ativos por produto" },
+    { "path": "/active-clients/:productId/:customerId/:deploymentId/:section", "title": "Dados, estado e suporte do cliente" },
+    { "path": "/products", "title": "Catálogo de produtos" },
+    { "path": "/products/:id", "title": "Detalhes do produto" },
+    { "path": "/customers", "title": "Clientes ativos" },
+    { "path": "/customers/:id/files", "title": "Arquivos gerais do cliente" },
+    { "path": "/deployments", "title": "Implantações" },
+    { "path": "/support", "title": "Suporte necessário" }
+  ]
+}

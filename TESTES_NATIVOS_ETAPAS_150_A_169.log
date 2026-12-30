@@ -1,0 +1,430 @@
+TAP version 13
+# Subtest: auditoria de autenticação, autorização, mudança de papel e recuperação aprova o código atual
+ok 1 - auditoria de autenticação, autorização, mudança de papel e recuperação aprova o código atual
+  ---
+  duration_ms: 57.804314
+  type: 'test'
+  ...
+# Subtest: auditoria de acesso não depende do diretório de execução
+ok 2 - auditoria de acesso não depende do diretório de execução
+  ---
+  duration_ms: 52.532578
+  type: 'test'
+  ...
+# Subtest: auditoria do modelo localiza o projeto pela URL do próprio script
+ok 3 - auditoria do modelo localiza o projeto pela URL do próprio script
+  ---
+  duration_ms: 1.105741
+  type: 'test'
+  ...
+# Subtest: auditoria do modelo valida journal antes de analisar migrations
+ok 4 - auditoria do modelo valida journal antes de analisar migrations
+  ---
+  duration_ms: 0.541549
+  type: 'test'
+  ...
+# Subtest: auditoria não executa SQL nem modifica o banco
+ok 5 - auditoria não executa SQL nem modifica o banco
+  ---
+  duration_ms: 3.115779
+  type: 'test'
+  ...
+# Subtest: auditoria do modelo funciona quando chamada de outro diretório
+ok 6 - auditoria do modelo funciona quando chamada de outro diretório
+  ---
+  duration_ms: 97.837588
+  type: 'test'
+  ...
+# Subtest: auditoria de migrations valida journal, SQL e checksum
+ok 7 - auditoria de migrations valida journal, SQL e checksum
+  ---
+  duration_ms: 1.827542
+  type: 'test'
+  ...
+# Subtest: rotina não executa migrations nem altera banco
+ok 8 - rotina não executa migrations nem altera banco
+  ---
+  duration_ms: 1.366084
+  type: 'test'
+  ...
+# Subtest: auditoria valida tags de migration antes de resolver caminhos
+ok 9 - auditoria valida tags de migration antes de resolver caminhos
+  ---
+  duration_ms: 0.347705
+  type: 'test'
+  ...
+# Subtest: auditoria do banco resolve a raiz do projeto sem depender do cwd
+ok 10 - auditoria do banco resolve a raiz do projeto sem depender do cwd
+  ---
+  duration_ms: 0.261054
+  type: 'test'
+  ...
+# Subtest: auditoria do banco valida versão do journal e impede leitura de migrations por symlink
+ok 11 - auditoria do banco valida versão do journal e impede leitura de migrations por symlink
+  ---
+  duration_ms: 0.187944
+  type: 'test'
+  ...
+# Subtest: auditoria do banco funciona quando chamada de outro diretório
+ok 12 - auditoria do banco funciona quando chamada de outro diretório
+  ---
+  duration_ms: 96.897628
+  type: 'test'
+  ...
+# Subtest: auditoria de integridade não segue links simbólicos para fora do projeto
+ok 13 - auditoria de integridade não segue links simbólicos para fora do projeto
+  ---
+  duration_ms: 91.185251
+  type: 'test'
+  ...
+# Subtest: aprova somente manifesto completo com artefatos e hashes válidos
+ok 14 - aprova somente manifesto completo com artefatos e hashes válidos
+  ---
+  duration_ms: 15.069306
+  type: 'test'
+  ...
+# Subtest: bloqueia evidência ausente ou não aprovada
+ok 15 - bloqueia evidência ausente ou não aprovada
+  ---
+  duration_ms: 7.394283
+  type: 'test'
+  ...
+# Subtest: bloqueia traversal, hash divergente e artefato simbólico
+ok 16 - bloqueia traversal, hash divergente e artefato simbólico
+  ---
+  duration_ms: 5.485239
+  type: 'test'
+  ...
+# Subtest: bloqueia manifesto ausente e caminho de manifesto externo
+ok 17 - bloqueia manifesto ausente e caminho de manifesto externo
+  ---
+  duration_ms: 6.874703
+  type: 'test'
+  ...
+# Subtest: aceita somente configuração E2E explicitamente isolada
+ok 18 - aceita somente configuração E2E explicitamente isolada
+  ---
+  duration_ms: 4.856228
+  type: 'test'
+  ...
+# Subtest: bloqueia origem de produção mesmo com autorização de mutação
+ok 19 - bloqueia origem de produção mesmo com autorização de mutação
+  ---
+  duration_ms: 1.419195
+  type: 'test'
+  ...
+# Subtest: bloqueia banco sem identificação de isolamento
+ok 20 - bloqueia banco sem identificação de isolamento
+  ---
+  duration_ms: 0.643572
+  type: 'test'
+  ...
+# Subtest: bloqueia execução sem autorização explícita de gravação
+ok 21 - bloqueia execução sem autorização explícita de gravação
+  ---
+  duration_ms: 0.991909
+  type: 'test'
+  ...
+# Subtest: exige URL de produção para impedir comparação omitida
+ok 22 - exige URL de produção para impedir comparação omitida
+  ---
+  duration_ms: 2.697015
+  type: 'test'
+  ...
+# Subtest: bloqueia URL de banco que não corresponde ao nome declarado
+ok 23 - bloqueia URL de banco que não corresponde ao nome declarado
+  ---
+  duration_ms: 1.362719
+  type: 'test'
+  ...
+# Subtest: bloqueia conexão idêntica ao banco de produção
+ok 24 - bloqueia conexão idêntica ao banco de produção
+  ---
+  duration_ms: 1.712657
+  type: 'test'
+  ...
+# Subtest: bloqueia tokens administrativo e comum iguais
+ok 25 - bloqueia tokens administrativo e comum iguais
+  ---
+  duration_ms: 1.328447
+  type: 'test'
+  ...
+# Subtest: bloqueia DATABASE_URL ausente ou fora do protocolo MySQL
+ok 26 - bloqueia DATABASE_URL ausente ou fora do protocolo MySQL
+  ---
+  duration_ms: 1.00614
+  type: 'test'
+  ...
+# Subtest: pipeline offline inclui testes e auditorias essenciais de release
+ok 27 - pipeline offline inclui testes e auditorias essenciais de release
+  ---
+  duration_ms: 2.001254
+  type: 'test'
+  ...
+# Subtest: pipeline offline informa limites de validação completa
+ok 28 - pipeline offline informa limites de validação completa
+  ---
+  duration_ms: 0.189676
+  type: 'test'
+  ...
+# Subtest: pipeline interrompe aprovação quando qualquer etapa falha
+ok 29 - pipeline interrompe aprovação quando qualquer etapa falha
+  ---
+  duration_ms: 0.133692
+  type: 'test'
+  ...
+# Subtest: aprova estrutura mínima e scripts necessários
+ok 30 - aprova estrutura mínima e scripts necessários
+  ---
+  duration_ms: 12.15739
+  type: 'test'
+  ...
+# Subtest: reprova lockfile ausente e script obrigatório ausente
+ok 31 - reprova lockfile ausente e script obrigatório ausente
+  ---
+  duration_ms: 9.017911
+  type: 'test'
+  ...
+# Subtest: reprova lockfile com versão incompatível com pnpm 10
+ok 32 - reprova lockfile com versão incompatível com pnpm 10
+  ---
+  duration_ms: 2.259314
+  type: 'test'
+  ...
+# Subtest: reprova package.json por link simbólico
+ok 33 - reprova package.json por link simbólico
+  ---
+  duration_ms: 3.16706
+  type: 'test'
+  ...
+# Subtest: reprova arquivo estrutural por link simbólico
+ok 34 - reprova arquivo estrutural por link simbólico
+  ---
+  duration_ms: 3.517284
+  type: 'test'
+  ...
+# Subtest: reprova package.json com raiz JSON que não é objeto
+ok 35 - reprova package.json com raiz JSON que não é objeto
+  ---
+  duration_ms: 1.066581
+  type: 'test'
+  ...
+# Subtest: CLI resolve a raiz pelo próprio script mesmo chamado de outro diretório
+ok 36 - CLI resolve a raiz pelo próprio script mesmo chamado de outro diretório
+  ---
+  duration_ms: 75.768298
+  type: 'test'
+  ...
+# Subtest: reprova raiz do projeto por link simbólico
+ok 37 - reprova raiz do projeto por link simbólico
+  ---
+  duration_ms: 5.727469
+  type: 'test'
+  ...
+# Subtest: reprova nome de pacote ausente e versão inválida
+ok 38 - reprova nome de pacote ausente e versão inválida
+  ---
+  duration_ms: 7.69323
+  type: 'test'
+  ...
+# Subtest: reprova scripts quando não são um objeto
+ok 39 - reprova scripts quando não são um objeto
+  ---
+  duration_ms: 5.730709
+  type: 'test'
+  ...
+# Subtest: reprova dependência com especificador vazio
+ok 40 - reprova dependência com especificador vazio
+  ---
+  duration_ms: 1.226984
+  type: 'test'
+  ...
+# Subtest: reprova lockfile sem seções estruturais ou importer raiz
+ok 41 - reprova lockfile sem seções estruturais ou importer raiz
+  ---
+  duration_ms: 3.884269
+  type: 'test'
+  ...
+# Subtest: reprova comando de script declarado com valor não textual
+ok 42 - reprova comando de script declarado com valor não textual
+  ---
+  duration_ms: 3.58357
+  type: 'test'
+  ...
+# Subtest: reprova referência de patch ausente no lockfile
+ok 43 - reprova referência de patch ausente no lockfile
+  ---
+  duration_ms: 4.423704
+  type: 'test'
+  ...
+# Subtest: reprova referência de patch que tenta sair da raiz
+ok 44 - reprova referência de patch que tenta sair da raiz
+  ---
+  duration_ms: 1.875824
+  type: 'test'
+  ...
+# Subtest: reprova diretório informado como raiz do projeto
+ok 45 - reprova diretório informado como raiz do projeto
+  ---
+  duration_ms: 0.825668
+  type: 'test'
+  ...
+# Subtest: reprova nome de pacote fora das regras npm
+ok 46 - reprova nome de pacote fora das regras npm
+  ---
+  duration_ms: 2.675022
+  type: 'test'
+  ...
+# Subtest: aceita pacote com escopo e versão semântica com metadados
+ok 47 - aceita pacote com escopo e versão semântica com metadados
+  ---
+  duration_ms: 4.183546
+  type: 'test'
+  ...
+# Subtest: reprova versão semântica com zeros à esquerda ou prerelease incompleto
+ok 48 - reprova versão semântica com zeros à esquerda ou prerelease incompleto
+  ---
+  duration_ms: 2.555862
+  type: 'test'
+  ...
+# Subtest: reprova packageManager com versão não semântica exata
+ok 49 - reprova packageManager com versão não semântica exata
+  ---
+  duration_ms: 2.590525
+  type: 'test'
+  ...
+# Subtest: reprova seção duplicada e importer raiz fora da seção importers
+ok 50 - reprova seção duplicada e importer raiz fora da seção importers
+  ---
+  duration_ms: 2.962697
+  type: 'test'
+  ...
+# Subtest: reprova nomes de dependências inválidos e inclui peerDependencies na validação
+ok 51 - reprova nomes de dependências inválidos e inclui peerDependencies na validação
+  ---
+  duration_ms: 2.698527
+  type: 'test'
+  ...
+# Subtest: reprova peerDependenciesMeta que aponta para peer ausente ou usa tipo inválido
+ok 52 - reprova peerDependenciesMeta que aponta para peer ausente ou usa tipo inválido
+  ---
+  duration_ms: 2.395519
+  type: 'test'
+  ...
+# Subtest: reprova lockfile com cabeçalho lockfileVersion duplicado
+ok 53 - reprova lockfile com cabeçalho lockfileVersion duplicado
+  ---
+  duration_ms: 4.054622
+  type: 'test'
+  ...
+# Subtest: reprova tabulação usada como indentação no lockfile
+ok 54 - reprova tabulação usada como indentação no lockfile
+  ---
+  duration_ms: 3.294999
+  type: 'test'
+  ...
+# Subtest: valida apenas caminhos de patch dentro de patchedDependencies
+ok 55 - valida apenas caminhos de patch dentro de patchedDependencies
+  ---
+  duration_ms: 3.326686
+  type: 'test'
+  ...
+# Subtest: reprova patch file que seja link simbólico
+ok 56 - reprova patch file que seja link simbólico
+  ---
+  duration_ms: 4.525989
+  type: 'test'
+  ...
+# Subtest: Correção 100: reprova seção patchedDependencies duplicada
+ok 57 - Correção 100: reprova seção patchedDependencies duplicada
+  ---
+  duration_ms: 2.805189
+  type: 'test'
+  ...
+# Subtest: Correção 101: exige hash SHA-256 válido para cada patch
+ok 58 - Correção 101: exige hash SHA-256 válido para cada patch
+  ---
+  duration_ms: 4.138453
+  type: 'test'
+  ...
+# Subtest: Correção 102: impede reutilização de um mesmo arquivo de patch
+ok 59 - Correção 102: impede reutilização de um mesmo arquivo de patch
+  ---
+  duration_ms: 2.034113
+  type: 'test'
+  ...
+# Subtest: Correção 103: rejeita caminhos de patch não normalizados
+ok 60 - Correção 103: rejeita caminhos de patch não normalizados
+  ---
+  duration_ms: 3.584406
+  type: 'test'
+  ...
+# Subtest: Correção 104: reprova arquivo de patch vazio
+ok 61 - Correção 104: reprova arquivo de patch vazio
+  ---
+  duration_ms: 5.027566
+  type: 'test'
+  ...
+# Subtest: chaves privadas permanecem dentro do namespace privado
+ok 62 - chaves privadas permanecem dentro do namespace privado
+  ---
+  duration_ms: 1.426926
+  type: 'test'
+  ...
+# Subtest: destinos assinados rejeitam protocolos inseguros e credenciais
+ok 63 - destinos assinados rejeitam protocolos inseguros e credenciais
+  ---
+  duration_ms: 0.305832
+  type: 'test'
+  ...
+# Subtest: auditoria de retenção e ciclo de vida de anexos aprova controles documentados
+ok 64 - auditoria de retenção e ciclo de vida de anexos aprova controles documentados
+  ---
+  duration_ms: 52.425938
+  type: 'test'
+  ...
+# Subtest: relative storage paths reject traversal, absolute paths and encoded separators
+ok 65 - relative storage paths reject traversal, absolute paths and encoded separators
+  ---
+  duration_ms: 1.163858
+  type: 'test'
+  ...
+# Subtest: private download validates the complete private namespace key
+ok 66 - private download validates the complete private namespace key
+  ---
+  duration_ms: 2.10478
+  type: 'test'
+  ...
+# Subtest: all generic upload presigned destinations are HTTPS validated before PUT
+ok 67 - all generic upload presigned destinations are HTTPS validated before PUT
+  ---
+  duration_ms: 0.556221
+  type: 'test'
+  ...
+# Subtest: generated object key builder validates its input path
+ok 68 - generated object key builder validates its input path
+  ---
+  duration_ms: 0.138229
+  type: 'test'
+  ...
+# Subtest: auditoria técnica reconhece configuração estrutural válida e alerta de snapshot ausente
+ok 69 - auditoria técnica reconhece configuração estrutural válida e alerta de snapshot ausente
+  ---
+  duration_ms: 4.00404
+  type: 'test'
+  ...
+# Subtest: auditoria técnica reprova scripts obrigatórios ausentes
+ok 70 - auditoria técnica reprova scripts obrigatórios ausentes
+  ---
+  duration_ms: 2.865365
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2194.910243

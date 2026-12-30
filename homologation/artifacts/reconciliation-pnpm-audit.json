@@ -1,0 +1,214 @@
+{
+  "actions": [],
+  "advisories": {
+    "1102341": {
+      "findings": [
+        {
+          "version": "0.18.20",
+          "paths": [
+            ".>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/evanw/esbuild/security/advisories/GHSA-67mh-4wv8-2f99\n- https://github.com/evanw/esbuild/commit/de85afd65edec9ebc44a11e245fd9e9a2e99760d\n- https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+      "created": "2025-02-10T17:48:07.000Z",
+      "id": 1102341,
+      "npm_advisory_id": null,
+      "overview": "### Summary\n\nesbuild allows any websites to send any request to the development server and read the response due to default CORS settings.\n\n### Details\n\nesbuild sets `Access-Control-Allow-Origin: *` header to all requests, including the SSE connection, which allows any websites to send any request to the development server and read the response.\n\nhttps://github.com/evanw/esbuild/blob/df815ac27b84f8b34374c9182a93c94718f8a630/pkg/api/serve_other.go#L121\nhttps://github.com/evanw/esbuild/blob/df815ac27b84f8b34374c9182a93c94718f8a630/pkg/api/serve_other.go#L363\n\n**Attack scenario**:\n\n1. The attacker serves a malicious web page (`http://malicious.example.com`).\n1. The user accesses the malicious web page.\n1. The attacker sends a `fetch('http://127.0.0.1:8000/main.js')` request by JS in that malicious web page. This request is normally blocked by same-origin policy, but that's not the case for the reasons above.\n1. The attacker gets the content of `http://127.0.0.1:8000/main.js`.\n\nIn this scenario, I assumed that the attacker knows the URL of the bundle output file name. But the attacker can also get that information by\n\n- Fetching `/index.html`: normally you have a script tag here\n- Fetching `/assets`: it's common to have a `assets` directory when you have JS files and CSS files in a different directory and the directory listing feature tells the attacker the list of files\n- Connecting `/esbuild` SSE endpoint: the SSE endpoint sends the URL path of the changed files when the file is changed (`new EventSource('/esbuild').addEventListener('change', e => console.log(e.type, e.data))`)\n- Fetching URLs in the known file: once the attacker knows one file, the attacker can know the URLs imported from that file\n\nThe scenario above fetches the compiled content, but if the victim has the source map option enabled, the attacker can also get the non-compiled content by fetching the source map file.\n\n### PoC\n\n1. Download [reproduction.zip](https://github.com/user-attachments/files/18561484/reproduction.zip)\n2. Extract it and move to that directory\n1. Run `npm i`\n1. Run `npm run watch`\n1. Run `fetch('http://127.0.0.1:8000/app.js').then(r => r.text()).then(content => console.log(content))` in a different website's dev tools.\n\n![image](https://github.com/user-attachments/assets/08fc2e4d-e1ec-44ca-b0ea-78a73c3c40e9)\n\n### Impact\n\nUsers using the serve feature may get the source code stolen by malicious websites.",
+      "reported_by": null,
+      "title": "esbuild enables any website to send any requests to the development server and read the response",
+      "metadata": null,
+      "cves": [],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "esbuild",
+      "vulnerable_versions": "<=0.24.2",
+      "github_advisory_id": "GHSA-67mh-4wv8-2f99",
+      "recommendation": "Upgrade to version 0.25.0 or later",
+      "patched_versions": ">=0.25.0",
+      "updated": "2025-02-10T17:48:08.000Z",
+      "cvss": {
+        "score": 5.3,
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+      },
+      "cwe": [
+        "CWE-346"
+      ],
+      "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
+    },
+    "1241206": {
+      "findings": [
+        {
+          "version": "0.16.47",
+          "paths": [
+            ".>katex"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/KaTeX/KaTeX/security/advisories/GHSA-238p-pmpm-9mq7\n- https://nvd.nist.gov/vuln/detail/CVE-2026-103923\n- https://github.com/KaTeX/KaTeX/pull/4260\n- https://github.com/KaTeX/KaTeX/commit/0adf7e77db6915d991803b29699f82b1ccf8d4f4\n- https://github.com/KaTeX/KaTeX/releases/tag/v0.18.2\n- https://github.com/advisories/GHSA-238p-pmpm-9mq7",
+      "created": "2026-10-05T23:41:05.000Z",
+      "id": 1241206,
+      "npm_advisory_id": null,
+      "overview": "### Impact\n\nKaTeX can act as a read-side prototype pollution gadget in applications where `Object.prototype` has already been polluted, or where an attacker can influence the prototype of the renderer options object. (KaTeX does not enable said prototype pollution. This advisory applies when combining KaTeX with other vulnerable software that allows for prototype pollution.)\n\nAffected versions may treat inherited properties from `Object.prototype` as renderer options, internal setting metadata, or namespace entries. In particular, an inherited `trust` value will be treated as though the application explicitly enabled trusted rendering, rather than using the documented default of `false`.\n\nWith attacker-controlled mathematical expressions, this can produce links capable of user-interaction cross-site scripting or load attacker-selected external resources. Exploitation requires the consuming application to insert KaTeX output into a web page without a separate sanitizer. (KaTeX does not execute scripts merely by rendering an expression.)\n\nOther inherited settings can alter rendering behavior or resource limits. Inherited setting metadata can affect how defaults and supplied options are processed, while inherited namespace properties can be mistaken for defined macros or other internal values.\n\n### Patches\n\nUpgrade to KaTeX v0.18.2 to remove this vulnerability.\n\n### Workarounds\n\n- Address any prototype-pollution vulnerability in the application or its dependencies.\n- `delete Object.prototype.trust`, `delete Object.prototype.default`, and `delete Object.prototype.processor` before calling KaTeX\n- Do not allow untrusted input to control the renderer options object or its prototype.\n- Sanitize KaTeX-generated HTML before inserting it into a document.\n\n### Details\n\nKaTeX previously used ordinary JavaScript property access in the following contexts:\n\n- Renderer settings could be inherited from the prototype of the options object.\n- Internal `default` and `processor` setting metadata could be inherited from `Object.prototype`.\n- Namespace lookup could treat inherited properties as built-in definitions.\n- Namespace group restoration could preserve an inherited property as though it had been an explicitly defined value.\n\nThe fix adds own-property checks to each of these paths. Inherited properties are no longer accepted as renderer settings, setting metadata, namespace definitions, or values to be restored after a group ends.\n\n### For more information\n\nIf you have any questions or comments about this advisory:\n\n- Open an issue or security advisory in the [KaTeX repository](https://github.com/KaTeX/KaTeX/)\n- Email us at [katex-security@mit.edu](mailto:katex-security@mit.edu)",
+      "reported_by": null,
+      "title": "KaTeX: Existing prototype pollution can bypass trust restrictions",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-103923"
+      ],
+      "access": "public",
+      "severity": "low",
+      "module_name": "katex",
+      "vulnerable_versions": ">=0.11.0 <0.18.2",
+      "github_advisory_id": "GHSA-238p-pmpm-9mq7",
+      "recommendation": "Upgrade to version 0.18.2 or later",
+      "patched_versions": ">=0.18.2",
+      "updated": "2026-10-05T23:41:06.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-807"
+      ],
+      "url": "https://github.com/advisories/GHSA-238p-pmpm-9mq7"
+    },
+    "1243379": {
+      "findings": [
+        {
+          "version": "6.0.10",
+          "paths": [
+            ".>@tailwindcss/typography>postcss-selector-parser"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/postcss/postcss-selector-parser/security/advisories/GHSA-rj75-hqrm-r3gf\n- https://nvd.nist.gov/vuln/detail/CVE-2026-104844\n- https://github.com/postcss/postcss-selector-parser/commit/62b191792df0a0bc56062e5a875bc74aae2a51cd\n- https://github.com/postcss/postcss-selector-parser/releases/tag/7.1.6\n- https://github.com/postcss/postcss-selector-parser/pull/346\n- https://github.com/postcss/postcss-selector-parser/commit/70b0779c843462197380d25daa02d1528bf7eae5\n- https://github.com/postcss/postcss-selector-parser/releases/tag/6.1.5\n- https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+      "created": "2026-10-05T22:53:54.000Z",
+      "id": 1243379,
+      "npm_advisory_id": null,
+      "overview": "### Impact\n\n`.` and `#` are not word delimiters in the tokenizer, so a flat selector such as\n`.a.a.a...` reaches `splitWord()` as a single word token carrying n class or id\nindexes. Three passes scanned those index arrays linearly for every index,\nmaking the parse O(n^2) in the number of indexes rather than in input length:\n`uniqs()`, the `indices.forEach` loop, and the Sass-interpolation filter.\nParsing a 400 KB flat selector took ~34 s on a modern laptop, fully occupying a\nsingle thread. A benign selector of identical byte size parses in tens of\nmilliseconds, so the cost is driven by the index count, not the input size.\nThe nesting depth of such a selector is 0, so the `maxNestingDepth` guard added\nin 7.1.3 offers no protection.\n\nReachability is deployment dependent. Only consumers that parse untrusted,\nattacker-supplied selectors synchronously in a request path are exposed, for\nexample CSS sanitizers, CSS-in-JS services and online playgrounds. Ordinary\nbuild-time use on trusted sources is not affected.\n\n### Patches\n\nFixed in 7.1.6. The three passes now use Set membership tests, making parsing\nlinear in the number of indexes. There is no behaviour change: parsing is\nbyte-identical on a differential corpus of 8413 selectors.\n\n### Workarounds\n\nCap the size of selectors accepted from untrusted sources before parsing.",
+      "reported_by": null,
+      "title": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-104844"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "postcss-selector-parser",
+      "vulnerable_versions": "<6.1.5",
+      "github_advisory_id": "GHSA-rj75-hqrm-r3gf",
+      "recommendation": "Upgrade to version 6.1.5 or later",
+      "patched_versions": ">=6.1.5",
+      "updated": "2026-10-26T14:07:57.000Z",
+      "cvss": {
+        "score": 5.9,
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf"
+    },
+    "1253787": {
+      "findings": [
+        {
+          "version": "7.3.0",
+          "paths": [
+            ".>streamdown>rehype-raw>hast-util-raw>parse5"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://nvd.nist.gov/vuln/detail/CVE-2026-133245\n- https://github.com/inikulin/parse5/pull/1921\n- https://github.com/inikulin/parse5/commit/9b57bf87db292b54337554d2fd21b2a54f0f1a36\n- https://github.com/inikulin/parse5\n- https://github.com/inikulin/parse5/blob/v8.1.0/packages/parse5/lib/tokenizer/preprocessor.ts#L80-L93\n- https://github.com/inikulin/parse5/releases/tag/v8.1.1\n- https://www.vulncheck.com/advisories/parse5-7.0.0-before-8.1.1-denial-of-service-via-preprocessor-processsurrogate\n- https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+      "created": "2026-11-19T18:31:57.000Z",
+      "id": 1253787,
+      "npm_advisory_id": null,
+      "overview": "parse5 7.0.0 before 8.1.1 contains an uncaught exception vulnerability in Preprocessor#_processSurrogate that allows remote attackers to crash applications by supplying two consecutive low surrogates. Attackers can submit input such as U+DC00 U+DC00, which decodes to out-of-range code point 0x110000 and throws a RangeError from parse, parseFragment, or streaming parsers, crashing Node.js processes.",
+      "reported_by": null,
+      "title": "parse5: denial of service through incorrect low-surrogate pairing",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-133245"
+      ],
+      "access": "public",
+      "severity": "high",
+      "module_name": "parse5",
+      "vulnerable_versions": ">=7.0.0 <8.1.1",
+      "github_advisory_id": "GHSA-wp8c-jm64-5g84",
+      "recommendation": "Upgrade to version 8.1.1 or later",
+      "patched_versions": ">=8.1.1",
+      "updated": "2026-12-21T19:30:52.000Z",
+      "cvss": {
+        "score": 7.5,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "cwe": [
+        "CWE-248"
+      ],
+      "url": "https://github.com/advisories/GHSA-wp8c-jm64-5g84"
+    },
+    "1254467": {
+      "findings": [
+        {
+          "version": "6.0.10",
+          "paths": [
+            ".>@tailwindcss/typography>postcss-selector-parser"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/postcss/postcss-selector-parser/security/advisories/GHSA-67xj-gfww-g738\n- https://nvd.nist.gov/vuln/detail/CVE-2026-144684\n- https://github.com/postcss/postcss-selector-parser/commit/6e311aa71c1eff5423b79ad662b376755cfa4e65\n- https://github.com/postcss/postcss-selector-parser/commit/71504d19170efeb57f3693c8dbdb86d8584d6278\n- https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L1005\n- https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L936\n- https://github.com/postcss/postcss-selector-parser/releases/tag/6.1.6\n- https://github.com/postcss/postcss-selector-parser/releases/tag/7.1.8\n- https://www.vulncheck.com/advisories/postcss-selector-parser-before-6.1.6-and-7.1.8-quadratic-time-parsing-denial-of-service\n- https://github.com/advisories/GHSA-67xj-gfww-g738",
+      "created": "2026-12-22T18:42:51.000Z",
+      "id": 1254467,
+      "npm_advisory_id": null,
+      "overview": "### Summary\n\nFour code paths made selector parsing quadratic, so a crafted selector of tens of kilobytes can occupy a CPU core for seconds (a 48 KB selector takes about 21 s). Only services that parse untrusted selectors synchronously are exposed. Build-time use on trusted CSS is not affected.\n\n### Details\n\nEach of these paths does work proportional to accumulated state for every element of the selector. Links point to the code as of 7.1.7.\n\n1. **Whole-word regex run once per `.` index, in `splitWord()`** ([src/parser.js#L1005](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L1005)). `/^\\d+\\.\\d+%$/` is tested against the whole word for every `.`, and it backtracks across a leading run of digits.\n2. **Comment-only check in `space()`** ([src/parser.js#L936](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L936)). `every()` scans all nodes of the selector for each space token and never short-circuits when the selector only holds comments.\n3. **Parenthesis groups appended one at a time** ([src/parser.js#L872](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L872), [src/selectors/node.js#L95](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/selectors/node.js#L95)). Each group after a node reassigns its growing value, and the value setter of class and attribute nodes escapes the whole value every time.\n4. **Backtracking in `cssesc` on runs of backslashes** ([src/selectors/namespace.js#L18](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/selectors/namespace.js#L18)). Namespaces are escaped while parsing, and the regular expression `cssesc` uses to remove redundant spaces is quadratic on long runs of backslashes.\n\nThe nesting depth of these selectors is 0, so `maxNestingDepth` does not apply. Paths 1 and 2 were reported by Zachariah Mithani. Paths 3 and 4 were found while fixing them.\n\nThe fix makes all four paths linear. The `cssesc` dependency is replaced by an internal copy with a linear implementation of that step, and its output is unchanged.\n\n### Proof of concept\n\n```js\n// npm install postcss-selector-parser@7.1.7\nconst parser = require(\"postcss-selector-parser\");\n\nconst payloads = {\n  \"digits then classes\": \"1\".repeat(40000) + \".a\".repeat(40000),\n  \"comment-only\": \"/**/ \".repeat(40000),\n  \"parenthesis groups\": \".a\" + \"( )\".repeat(16000),\n  \"backslash namespace\": \"\\\\\".repeat(16000) + \"|a\",\n};\n\nfor (const [name, selector] of Object.entries(payloads)) {\n  const start = Date.now();\n  parser().astSync(selector);\n  console.log(`${name}: ${selector.length} bytes, ${Date.now() - start} ms`);\n}\n```\n\nOn 7.1.7 (Node 26, macOS):\n\n```\ndigits then classes: 120000 bytes, 4648 ms\ncomment-only: 200000 bytes, 1161 ms\nparenthesis groups: 48002 bytes, 21076 ms\nbackslash namespace: 16002 bytes, 3568 ms\n```\n\nDoubling the input multiplies the time by about four. On the patched versions each payload takes a few milliseconds.\n\n### Impact\n\nDenial of service through CPU exhaustion (CWE-407, CWE-1333). Parsing is synchronous, so a single crafted selector blocks the thread until it completes. Services that parse attacker-supplied selectors synchronously in a request path are impacted, for example CSS sanitizers, CSS-in-JS services and online playgrounds. Build tools processing trusted CSS are not impacted. There is no impact on confidentiality or integrity. If you cannot upgrade, cap the length of selectors accepted from untrusted sources before parsing.",
+      "reported_by": null,
+      "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-144684"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "postcss-selector-parser",
+      "vulnerable_versions": ">=4.0.0-rc.0 <6.1.6",
+      "github_advisory_id": "GHSA-67xj-gfww-g738",
+      "recommendation": "Upgrade to version 6.1.6 or later",
+      "patched_versions": ">=6.1.6",
+      "updated": "2026-12-22T18:42:56.000Z",
+      "cvss": {
+        "score": 5.9,
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "cwe": [
+        "CWE-407",
+        "CWE-1333"
+      ],
+      "url": "https://github.com/advisories/GHSA-67xj-gfww-g738"
+    }
+  },
+  "muted": [],
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 3,
+      "high": 1,
+      "critical": 0
+    },
+    "dependencies": 733,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 733
+  }
+}

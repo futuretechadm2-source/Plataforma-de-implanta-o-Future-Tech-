@@ -1,0 +1,180 @@
+# Terminal Full Output
+# Terminal: portal-revisao-e2e
+# Command: manus-webdev-test run --empty-db --db portal_homolog_test --setup "pnpm db:migrate" --server "pnpm dev" --with-auth --auth-roles admin,user --env MANUS_API_URL= --env MANUS_API_KEY= --env MANUS_WEBDEV_TEST_ALLOW_MUTATIONS=1 --env MANUS_WEBDEV_TEST_ENV=isolated --env MANUS_WEBDEV_TEST_DATABASE_NAME=portal_homolog_test --env MANUS_PRODUCTION_URL=https://production.invalid --env MANUS_PRODUCTION_DATABASE_URL=mysql://release-guard@production.invalid/production --strip-env OPENAI_API_KEY,OPENAI_API_BASE,MANUS_API_BROWSER_KEY,BUILT_IN_FORGE_API_URL,BUILT_IN_FORGE_API_KEY,MANUS_OAUTH_API_URL,MANUS_OAUTH_PORTAL_URL --timeout 90s -- sh -c 'set -eu; export MANUS_E2E_AUTH_HEADER="$(printf "%s" "$MANUS_E2E_AUTH_HEADER" | sed -E "s/^Authorization:[[:space:]]*//I")"; pnpm test'
+# PID: 413
+# Timestamp: 2026-12-29_09-41-58.181527
+# Original Length: 10893 characters
+# ----------------------------------------
+
+ubuntu@sandbox:~$ manus-webdev-test run --empty-db --db portal_homolog_test --setup "pnpm db:migrate" --server "pnpm dev" --with-auth --auth-roles admin,user --env MANUS_API_URL= --env MANUS_API_KEY= --env MANUS_WEBDEV_TEST_ALLOW_MUTATIONS=1 --env MANUS_WEBDEV_TEST_ENV=isolated --env MANUS_WEBDEV_TEST_DATABASE_NAME=portal_homolog_test --env MANUS_PRODUCTION_URL=https://production.invalid --env MANUS_PRODUCTION_DATABASE_URL=mysql://release-guard@production.invalid/production --strip-env OPENAI_API_KEY,OPENAI_API_BASE,MANUS_API_BROWSER_KEY,BUILT_IN_FORGE_API_URL,BUILT_IN_FORGE_API_KEY,MANUS_OAUTH_API_URL,MANUS_OAUTH_PORTAL_URL --timeout 90s -- sh -c 'set -eu; export MANUS_E2E_AUTH_HEADER="$(printf "%s" "$MANUS_E2E_AUTH_HEADER" | sed -E "s/^Authorization:[[:space:]]*//I")"; pnpm test'
+> ftportal@1.0.0 db:migrate /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL/drizzle.config.ts'
+[✓] migrations applied successfully![manus-webdev-test] wiring:
+  db:     isolated tidb-server (127.0.0.1:32809, db=portal_homolog_test, schema=empty, limit=512MiB)
+  redis:  skipped (REDIS_URL not set)
+  auth:   ephemeral JWT secret (roles=admin,user, users seeded)
+  server: http://127.0.0.1:46283 (health /api/health ok in 4508ms, log=/tmp/manus-webdev-test-1368040519/server.log)
+
+> ftportal@1.0.0 test /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> vitest run
+
+
+ RUN  v4.1.12 /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+
+ ✓ server/_core/dataApi.test.ts (6 tests) 78ms
+ ✓ server/imageGeneration.test.ts (40 tests) 164ms
+stderr | server/auth.teamRole.test.ts > server-owned team role > adds zero extra DB reads on ordinary null-role requests and warm team-role TTL hits
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.providers.test.ts
+[OAuth] ERROR: MANUS_OAUTH_API_URL is not configured! Set MANUS_OAUTH_API_URL environment variable.
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > cold failure 503 grants no role and does not persist null
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > cold failure 503 grants no role and does not persist null
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > cold failure timeout grants no role and does not persist null
+[Auth] Team role verification unavailable (ECONNABORTED)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > cold failure timeout grants no role and does not persist null
+[Auth] Team role verification unavailable (ECONNABORTED)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > 5xx preserves only recently verified roles, never renews the 30m evidence
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > 5xx preserves only recently verified roles, never renews the 30m evidence
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.providers.test.ts > login providers > rejects malformed forwarded hosts before creating an OAuth redirect
+[OAuth] Start failed (UNKNOWN)
+
+stderr | server/auth.providers.test.ts > login providers > rejects forwarded hosts with invalid ports
+[OAuth] Start failed (UNKNOWN)
+
+stderr | server/auth.providers.test.ts > login providers > refuses providers that /api/oauth/start does not serve, and reports a platform refusal to the app
+[OAuth] Start failed (HTTP_403)
+
+ ✓ server/storage.signed-url.test.ts (5 tests) 68ms
+stderr | server/auth.teamRole.test.ts > server-owned team role > merges first-time Preview sync and backs off every failed waiter
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > merges first-time Preview sync and backs off every failed waiter
+[Auth] Failed to sync user from OAuth (APP_403)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > does not establish success evidence when role-change persistence fails
+[Auth] Team role verification unavailable (HTTP_503)
+
+ ✓ server/auth.providers.test.ts (11 tests) 159ms
+stderr | server/auth.teamRole.test.ts > server-owned team role > discards warm evidence before persisting definitive refresh null
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > discards warm evidence before persisting definitive refresh member
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > discards warm evidence before persisting definitive refresh 401
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > discards prior evidence when first-sync persistence fails after a record disappears
+[Auth] Failed to sync user from OAuth (UNKNOWN)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > requires fresh evidence for a recreated user after first-sync 401
+[Auth] Failed to sync user from OAuth (HTTP_401)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > requires fresh evidence for a recreated user after first-sync 503
+[Auth] Failed to sync user from OAuth (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > requires fresh evidence for a recreated user after first-sync identity-mismatch
+[Auth] Failed to sync user from OAuth (APP_403)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > invalidates prior evidence if a warm user row disappears during transient backoff
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > invalidates prior evidence if a warm user row disappears during transient backoff
+[Auth] Failed to sync user from OAuth (APP_403)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > OAuth persistence failure for null invalidates warm evidence without changing other identities
+[Auth] Team role verification unavailable (ECONNABORTED)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > OAuth persistence failure for member invalidates warm evidence without changing other identities
+[Auth] Team role verification unavailable (ECONNABORTED)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > OAuth persistence failure for admin invalidates warm evidence without changing other identities
+[Auth] Team role verification unavailable (ECONNABORTED)
+
+ ✓ server/db.teamRole.test.ts (11 tests) 111ms
+ ✓ server/storage.test.ts (6 tests) 21ms
+stderr | server/auth.teamRole.test.ts > server-owned team role > rejects a first-sync response for a different identity without inserting it
+[Auth] Failed to sync user from OAuth (APP_403)
+
+ ✓ server/monitoring.test.ts (4 tests) 57ms
+ ✓ server/preventiveInsights.test.ts (2 tests) 6ms
+stderr | server/platform.test.ts
+[OAuth] ERROR: MANUS_OAUTH_API_URL is not configured! Set MANUS_OAUTH_API_URL environment variable.
+
+stderr | server/platform.test.ts > current platform integration > binds signed app sessions to this project and accepts an empty display name
+[Auth] Session payload missing required fields
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > does not confuse a successful fake-clock timestamp of zero with cold start
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > does not confuse a successful fake-clock timestamp of zero with cold start
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > does not grant stale privilege for non-transient failure 403
+[Auth] Team role verification unavailable (HTTP_403)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > does not grant stale privilege for non-transient failure identity-mismatch
+[Auth] Team role identity mismatch
+
+stderr | server/platform.test.ts > current platform integration > rejects a session whose issued-at time is older than the maximum app lifetime
+[Auth] Session verification failed (ERR_JWT_EXPIRED)
+
+ ✓ server/platform.test.ts (8 tests) 94ms
+ ✓ server/portal.validation.test.ts (7 tests) 22ms
+ ✓ server/imageGeneration.types.test.ts (1 test) 3ms
+ ✓ server/auth.logout.test.ts (1 test) 8ms
+stderr | server/auth.teamRole.test.ts > server-owned team role > eviction discards successful evidence instead of extending stale privilege
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > scales outage grace window with server TTL so long TTL never downgrades healthy sessions
+[Auth] Team role verification unavailable (HTTP_503)
+
+stderr | server/auth.teamRole.test.ts > server-owned team role > scales outage grace window with server TTL so long TTL never downgrades healthy sessions
+[Auth] Team role verification unavailable (HTTP_503)
+
+ ✓ server/auth.teamRole.test.ts (54 tests) 2649ms
+     ✓ exposes teamRole cleanly on auth.me without internal columns  841ms
+     ✓ bounds all busy flights, fails overflow closed and keeps existing flights single  551ms
+ ✓ server/portal.integration.test.ts (1 test) 579ms
+     ✓ semeia categorias, cria cliente e implantação juntos, reutiliza cliente e restringe a pasta  577ms
+
+ Test Files  14 passed (14)
+      Tests  157 passed (157)
+   Start at  09:41:52
+   Duration  3.36s (transform 1.59s, setup 0ms, import 6.89s, tests 4.02s, environment 2ms)
+
+ubuntu@sandbox:/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL$ 

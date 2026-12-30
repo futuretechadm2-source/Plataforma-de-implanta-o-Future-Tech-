@@ -1,0 +1,3 @@
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL/drizzle.config.ts'
+DATABASE_URL is required to run drizzle commands

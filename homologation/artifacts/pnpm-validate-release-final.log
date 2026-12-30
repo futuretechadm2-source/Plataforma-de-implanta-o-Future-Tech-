@@ -1,0 +1,201 @@
+
+> ftportal@1.0.0 validate:release /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> node scripts/release-preflight.mjs && node scripts/validate-release.mjs
+
+Pré-verificação estrutural aprovada. Isso não substitui check, testes ou build.
+
+=== TypeScript: pnpm check ===
+
+> ftportal@1.0.0 check /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> tsc --noEmit
+
+
+=== Testes automatizados: pnpm test ===
+
+> ftportal@1.0.0 test /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL[39m
+
+ [2m[90m↓[39m[22m server/portal.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2madds zero extra DB reads on ordinary null-role requests and warm team-role TTL hits
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+ [32m✓[39m server/imageGeneration.test.ts [2m([22m[2m40 tests[22m[2m)[22m[32m 161[2mms[22m[39m
+ [32m✓[39m server/storage.signed-url.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mcold failure 503 grants no role and does not persist null
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mcold failure 503 grants no role and does not persist null
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mcold failure timeout grants no role and does not persist null
+[22m[39m[Auth] Team role verification unavailable (ECONNABORTED)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mcold failure timeout grants no role and does not persist null
+[22m[39m[Auth] Team role verification unavailable (ECONNABORTED)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2m5xx preserves only recently verified roles, never renews the 30m evidence
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2m5xx preserves only recently verified roles, never renews the 30m evidence
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.providers.test.ts
+[22m[39m[OAuth] ERROR: MANUS_OAUTH_API_URL is not configured! Set MANUS_OAUTH_API_URL environment variable.
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mmerges first-time Preview sync and backs off every failed waiter
+[22m[39m[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+[Auth] Failed to sync user from OAuth (ECONNABORTED)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mmerges first-time Preview sync and backs off every failed waiter
+[22m[39m[Auth] Failed to sync user from OAuth (APP_403)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdoes not establish success evidence when role-change persistence fails
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdiscards warm evidence before persisting definitive refresh null
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdiscards warm evidence before persisting definitive refresh member
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdiscards warm evidence before persisting definitive refresh 401
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.providers.test.ts[2m > [22m[2mlogin providers[2m > [22m[2mrejects malformed forwarded hosts before creating an OAuth redirect
+[22m[39m[OAuth] Start failed (UNKNOWN)
+
+[90mstderr[2m | server/auth.providers.test.ts[2m > [22m[2mlogin providers[2m > [22m[2mrejects forwarded hosts with invalid ports
+[22m[39m[OAuth] Start failed (UNKNOWN)
+
+[90mstderr[2m | server/auth.providers.test.ts[2m > [22m[2mlogin providers[2m > [22m[2mrefuses providers that /api/oauth/start does not serve, and reports a platform refusal to the app
+[22m[39m[OAuth] Start failed (HTTP_403)
+
+ [32m✓[39m server/auth.providers.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 170[2mms[22m[39m
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdiscards prior evidence when first-sync persistence fails after a record disappears
+[22m[39m[Auth] Failed to sync user from OAuth (UNKNOWN)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mrequires fresh evidence for a recreated user after first-sync 401
+[22m[39m[Auth] Failed to sync user from OAuth (HTTP_401)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mrequires fresh evidence for a recreated user after first-sync 503
+[22m[39m[Auth] Failed to sync user from OAuth (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mrequires fresh evidence for a recreated user after first-sync identity-mismatch
+[22m[39m[Auth] Failed to sync user from OAuth (APP_403)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2minvalidates prior evidence if a warm user row disappears during transient backoff
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2minvalidates prior evidence if a warm user row disappears during transient backoff
+[22m[39m[Auth] Failed to sync user from OAuth (APP_403)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mOAuth persistence failure for null invalidates warm evidence without changing other identities
+[22m[39m[Auth] Team role verification unavailable (ECONNABORTED)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mOAuth persistence failure for member invalidates warm evidence without changing other identities
+[22m[39m[Auth] Team role verification unavailable (ECONNABORTED)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mOAuth persistence failure for admin invalidates warm evidence without changing other identities
+[22m[39m[Auth] Team role verification unavailable (ECONNABORTED)
+
+ [32m✓[39m server/_core/dataApi.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mrejects a first-sync response for a different identity without inserting it
+[22m[39m[Auth] Failed to sync user from OAuth (APP_403)
+
+ [32m✓[39m server/db.teamRole.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m server/storage.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m server/monitoring.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m server/preventiveInsights.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+[90mstderr[2m | server/platform.test.ts
+[22m[39m[OAuth] ERROR: MANUS_OAUTH_API_URL is not configured! Set MANUS_OAUTH_API_URL environment variable.
+
+[90mstderr[2m | server/platform.test.ts[2m > [22m[2mcurrent platform integration[2m > [22m[2mbinds signed app sessions to this project and accepts an empty display name
+[22m[39m[Auth] Session payload missing required fields
+
+[90mstderr[2m | server/platform.test.ts[2m > [22m[2mcurrent platform integration[2m > [22m[2mrejects a session whose issued-at time is older than the maximum app lifetime
+[22m[39m[Auth] Session verification failed (ERR_JWT_EXPIRED)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdoes not confuse a successful fake-clock timestamp of zero with cold start
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+ [32m✓[39m server/platform.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdoes not confuse a successful fake-clock timestamp of zero with cold start
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdoes not grant stale privilege for non-transient failure 403
+[22m[39m[Auth] Team role verification unavailable (HTTP_403)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mdoes not grant stale privilege for non-transient failure identity-mismatch
+[22m[39m[Auth] Team role identity mismatch
+
+ [32m✓[39m server/imageGeneration.types.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m server/portal.validation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2meviction discards successful evidence instead of extending stale privilege
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+ [32m✓[39m server/auth.logout.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mscales outage grace window with server TTL so long TTL never downgrades healthy sessions
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+[90mstderr[2m | server/auth.teamRole.test.ts[2m > [22m[2mserver-owned team role[2m > [22m[2mscales outage grace window with server TTL so long TTL never downgrades healthy sessions
+[22m[39m[Auth] Team role verification unavailable (HTTP_503)
+
+ [32m✓[39m server/auth.teamRole.test.ts [2m([22m[2m54 tests[22m[2m)[22m[33m 2651[2mms[22m[39m
+     [33m[2m✓[22m[39m exposes teamRole cleanly on auth.me without internal columns [33m 1022[2mms[22m[39m
+     [33m[2m✓[22m[39m bounds all busy flights, fails overflow closed and keeps existing flights single [33m 499[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m13 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (14)[39m
+[2m      Tests [22m [1m[32m156 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (157)[39m
+[2m   Start at [22m 09:51:40
+[2m   Duration [22m 3.22s[2m (transform 1.53s, setup 0ms, import 7.01s, tests 3.42s, environment 2ms)[22m
+
+
+=== Build de produção: pnpm build ===
+
+> ftportal@1.0.0 build /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> vite build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+
+vite v8.4.4 building client environment for production...
+transforming...
+<script src="/api/platform/config.js"> in "/index.html" can't be bundled without type="module" attribute
+✓ 1870 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/public/api/platform/config.js       0.09 kB
+dist/public/index.html                   0.93 kB │ gzip:   0.51 kB
+dist/public/assets/index-Ffh2V8DU.css  151.90 kB │ gzip:  26.58 kB
+dist/public/assets/index-CfqgxBsK.js   578.73 kB │ gzip: 157.48 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 946ms
+
+  dist/index.js  156.0kb
+
+⚡ Done in 13ms
+
+Validação local concluída: TypeScript, testes e build aprovados.

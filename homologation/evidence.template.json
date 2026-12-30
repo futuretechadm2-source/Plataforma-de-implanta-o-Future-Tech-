@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "approver": "",
+  "approvedAt": "",
+  "evidence": {
+    "typescript": { "status": "pending", "artifact": "" },
+    "vitest": { "status": "pending", "artifact": "" },
+    "productionBuild": { "status": "pending", "artifact": "" },
+    "drizzleSnapshot": { "status": "pending", "artifact": "" },
+    "migrationOnHomologation": { "status": "pending", "artifact": "" },
+    "backupRestore": { "status": "pending", "artifact": "" },
+    "e2eFlows": { "status": "pending", "artifact": "" },
+    "externalIntegrations": { "status": "pending", "artifact": "" },
+    "observability": { "status": "pending", "artifact": "" },
+    "releaseApproval": { "status": "pending", "artifact": "" }
+  }
+}

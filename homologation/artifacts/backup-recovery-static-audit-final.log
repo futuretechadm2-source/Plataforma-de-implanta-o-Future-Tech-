@@ -1,0 +1,16 @@
+
+> ftportal@1.0.0 audit:backup-recovery /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> node scripts/backup-recovery-audit.mjs
+
+APROVADO — Pacotes de implantação são armazenados no namespace privado
+APROVADO — Upload exige tamanho inteiro positivo e limita a 1 GiB
+APROVADO — Upload pendente expira após uma hora
+APROVADO — Expiração é aplicada inclusive no instante exato do limite
+APROVADO — Somente pacotes atuais ou arquivados são elegíveis para recuperação
+APROVADO — Conclusão rejeita upload expirado
+APROVADO — Conclusão verifica o objeto e seu tamanho antes de ativar
+APROVADO — Pacote anterior é arquivado após ativação do novo
+APROVADO — Download gera URL assinada temporária
+APROVADO — URL assinada só é emitida para pacote atual ou arquivado
+APROVADO — Armazenamento valida HTTPS das URLs assinadas
+Resultado: 11/11 aprovados.

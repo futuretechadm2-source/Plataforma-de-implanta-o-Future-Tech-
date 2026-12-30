@@ -1,0 +1,11 @@
+
+> ftportal@1.0.0 audit:homologation-evidence /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> node scripts/homologation-evidence.mjs
+
+Gate de evidências de homologação BLOQUEADO:
+- Evidência pendente ou sem aprovação: externalIntegrations.
+- Evidência pendente ou sem aprovação: observability.
+- Evidência pendente ou sem aprovação: releaseApproval.
+- Aprovação deve identificar o responsável em approver.
+- approvedAt deve ser uma data ISO 8601 válida.
+ ELIFECYCLE  Command failed with exit code 1.

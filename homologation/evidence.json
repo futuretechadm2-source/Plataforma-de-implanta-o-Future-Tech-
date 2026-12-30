@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "approver": "",
+  "approvedAt": "",
+  "evidence": {
+    "typescript": {
+      "status": "passed",
+      "artifact": "homologation/artifacts/reconciliation-check.log"
+    },
+    "vitest": {
+      "status": "passed",
+      "artifact": "homologation/artifacts/reconciliation-e2e-isolated.log"
+    },
+    "productionBuild": {
+      "status": "passed",
+      "artifact": "homologation/artifacts/reconciliation-build.log"
+    },
+    "drizzleSnapshot": {
+      "status": "passed",
+      "artifact": "homologation/artifacts/reconciliation-drizzle-check.log"
+    },
+    "migrationOnHomologation": {
+      "status": "passed",
+      "artifact": "homologation/artifacts/reconciliation-e2e-isolated.log"
+    },
+    "backupRestore": {
+      "status": "passed",
+      "artifact": "homologation/artifacts/reconciliation-backup-restore.log"
+    },
+    "e2eFlows": {
+      "status": "passed",
+      "artifact": "homologation/artifacts/reconciliation-e2e-isolated.log"
+    },
+    "externalIntegrations": {
+      "status": "pending",
+      "artifact": ""
+    },
+    "observability": {
+      "status": "pending",
+      "artifact": ""
+    },
+    "releaseApproval": {
+      "status": "pending",
+      "artifact": ""
+    }
+  }
+}

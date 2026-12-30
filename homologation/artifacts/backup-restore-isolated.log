@@ -1,0 +1,19 @@
+# Terminal Full Output
+# Terminal: portal-revisao-backup-alternative
+# Command: manus-webdev-test run --empty-db --db portal_backup_test5 --setup "pnpm db:migrate" -- bash -lc 'set -euo pipefail; cp /tmp/ftportal-logical-backup-restore.mjs .ftportal-logical-backup-restore.mjs; trap "rm -f .ftportal-logical-backup-restore.mjs" EXIT; node .ftportal-logical-backup-restore.mjs'
+# PID: 413
+# Timestamp: 2026-12-29_09-41-26.197519
+# Original Length: 1178 characters
+# ----------------------------------------
+
+ubuntu@sandbox:/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL$ manus-webdev-test run --empty-db --db portal_backup_test5 --setup "pnpm db:migrate" -- bash -lc 'set -euo pipefail; cp /tmp/ftportal-logical-backup-restore.mjs .ftportal-logical-backup-restore.mjs; trap "rm -f .ftportal-logical-backup-restore.mjs" EXIT; node .ftportal-logical-backup-restore.mjs'
+> ftportal@1.0.0 db:migrate /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL/drizzle.config.ts'
+[✓] migrations applied successfully![manus-webdev-test] wiring:
+  db:     isolated tidb-server (127.0.0.1:40137, db=portal_backup_test5, schema=empty, limit=512MiB)
+  redis:  skipped (REDIS_URL not set)
+BACKUP_RESTORE_PASS: 16 tabelas exportadas/restauradas; linha-canário confirmada; artefato de 20261 bytes; ambas as bases são efêmeras.
+ubuntu@sandbox:/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL$ 

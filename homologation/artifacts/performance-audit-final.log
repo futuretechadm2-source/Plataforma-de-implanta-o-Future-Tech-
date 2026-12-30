@@ -1,0 +1,13 @@
+
+> ftportal@1.0.0 audit:performance /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> node scripts/performance-audit.mjs
+
+APROVADO — Cache de consultas evita recarregamentos imediatos
+APROVADO — Cache inativo possui prazo de coleta definido
+APROVADO — Falhas de consulta têm política de repetição limitada
+APROVADO — Mutações não repetem operações de gravação automaticamente
+APROVADO — Resumo do painel reduz polling para 30 segundos
+APROVADO — Fila de suporte reduz polling para 30 segundos
+APROVADO — Telas de clientes ativos usam polling de 30 segundos
+APROVADO — Monitoramento mantém atualização de 30 segundos
+Resultado: 8/8 aprovados.

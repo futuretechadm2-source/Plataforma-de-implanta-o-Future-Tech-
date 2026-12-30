@@ -1,0 +1,46 @@
+# Terminal Full Output
+# Terminal: portal-revisao-backup-alternative
+# Command: manus-webdev-test run --empty-db --db portal_backup_test4 --setup "pnpm db:migrate" -- bash -lc 'set -euo pipefail; cp /tmp/ftportal-logical-backup-restore.mjs .ftportal-logical-backup-restore.mjs; trap "rm -f .ftportal-logical-backup-restore.mjs" EXIT; node .ftportal-logical-backup-restore.mjs'
+# PID: 413
+# Timestamp: 2026-12-29_09-41-04.156741
+# Original Length: 2426 characters
+# ----------------------------------------
+
+ubuntu@sandbox:/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL$ manus-webdev-test run --empty-db --db portal_backup_test4 --setup "pnpm db:migrate" -- bash -lc 'set -euo pipefail; cp /tmp/ftportal-logical-backup-restore.mjs .ftportal-logical-backup-restore.mjs; trap "rm -f .ftportal-logical-backup-restore.mjs" EXIT; node .ftportal-logical-backup-restore.mjs'
+> ftportal@1.0.0 db:migrate /tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL/drizzle.config.ts'
+[✓] migrations applied successfully![manus-webdev-test] wiring:
+  db:     isolated tidb-server (127.0.0.1:35645, db=portal_backup_test4, schema=empty, limit=512MiB)
+  redis:  skipped (REDIS_URL not set)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Error: Failed to open the referenced table 'users'
+    at file:///tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL/.ftportal-logical-backup-restore.mjs:29:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'ER_FK_CANNOT_OPEN_PARENT',
+  errno: 1824,
+  sqlState: 'HY000',
+  sqlMessage: "Failed to open the referenced table 'users'",
+  sql: 'CREATE TABLE `admin_audit_logs` (\n' +
+    '  `id` int NOT NULL AUTO_INCREMENT,\n' +
+    '  `actorId` int NOT NULL,\n' +
+    '  `action` varchar(100) NOT NULL,\n' +
+    '  `targetType` varchar(80) NOT NULL,\n' +
+    '  `targetId` int DEFAULT NULL,\n' +
+    '  `details` text DEFAULT NULL,\n' +
+    '  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n' +
+    '  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,\n' +
+    '  KEY `admin_audit_logs_actorId_users_id_fk` (`actorId`),\n' +
+    '  KEY `admin_audit_logs_actor_created_idx` (`actorId`,`createdAt`),\n' +
+    '  KEY `admin_audit_logs_target_idx` (`targetType`,`targetId`),\n' +
+    '  CONSTRAINT `admin_audit_logs_actorId_users_id_fk` FOREIGN KEY (`actorId`) REFERENCES `users` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION\n' +
+    ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin'
+}
+
+Node.js v22.23.4
+ubuntu@sandbox:/tmp/ftportal-revisao-final-staging/Portal_Future_Technologies_PACOTE_MANUS_REVISAO_FINAL$ 
